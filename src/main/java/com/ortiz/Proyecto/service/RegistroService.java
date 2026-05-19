@@ -31,15 +31,13 @@ public class RegistroService {
         Usuario usuario = usuarioRepository.findById(datos.usuario_id())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado con id: " + datos.usuario_id()));
 
-        RegistroVisita visita = new RegistroVisita(datos);
+        RegistroVisita visita = new RegistroVisita();
+        visita.setNombreVisitante(datos.nombreVisitante());
+        visita.setDniVisitante(datos.dniVisitante());
+        visita.setMotivo(datos.motivo());
+        visita.setHoraIngreso(datos.horaIngreso() != null ? datos.horaIngreso() : LocalDateTime.now());
+        visita.setEstadoRegistro(datos.estadoRegistro() != null ? datos.estadoRegistro() : EstadoRegistro.REGISTRADO);
         visita.setUsuario(usuario);
-
-        if (visita.getHoraIngreso() == null) {
-            visita.setHoraIngreso(LocalDateTime.now());
-        }
-        if (visita.getEstadoRegistro() == null) {
-            visita.setEstadoRegistro(EstadoRegistro.REGISTRADO);
-        }
 
         return registroRepository.save(visita);
     }
